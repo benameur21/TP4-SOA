@@ -8,7 +8,8 @@ sqlite3.OPEN_CREATE, (err) => {
  console.log('Connecté à la base de données SQLite.');
  db.run(`CREATE TABLE IF NOT EXISTS personnes (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
- nom TEXT NOT NULL
+ nom TEXT NOT NULL,
+ adresse TEXT
  )`, (err) => {
  if (err) {
  console.error(err.message);
