@@ -40,7 +40,8 @@ app.get('/personnes/:id', (req, res) => {
 // Créer une nouvelle personne
 app.post('/personnes', (req, res) => {
  const nom = req.body.nom;
- db.run(`INSERT INTO personnes (nom) VALUES (?)`, [nom], function(err) {
+ const adresse = req.body.adresse;
+ db.run(`INSERT INTO personnes (nom, adresse) VALUES (?, ?)`, [nom, adresse], function(err) {
  if (err) {
  res.status(400).json({
  "error": err.message
@@ -58,7 +59,8 @@ app.post('/personnes', (req, res) => {
 app.put('/personnes/:id', (req, res) => {
  const id = req.params.id;
  const nom = req.body.nom;
- db.run(`UPDATE personnes SET nom = ? WHERE id = ?`, [nom, id], function(err) {
+ const adresse = req.body.adresse;
+ db.run(`UPDATE personnes SET nom = ?, adresse = ? WHERE id = ?`, [nom, adresse, id], function(err) {
  if (err) {
  res.status(400).json({
  "error": err.message
